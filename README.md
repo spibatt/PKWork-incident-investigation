@@ -69,4 +69,4 @@ Microsoft Sentinel · Microsoft Defender XDR Advanced hunting · KQL · CrowdStr
 - Screenshots have tenant identifiers redacted.
 - Completed as part of the Cybersecurity Bootcamp at CyberSteps. The scenario and lab environment belong to the course provider.
 
-**Author:** Frederico Azevedo · [LinkedIn](https://www.linkedin.com/in/YOUR-PROFILE)
+**Author:** Frederico Azevedo · [LinkedIn](https://www.linkedin.com/in/freeazevedo)
