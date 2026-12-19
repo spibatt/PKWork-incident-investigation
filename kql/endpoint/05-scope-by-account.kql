@@ -1,0 +1,11 @@
+// E8: How far did it spread?
+// Finding: six accounts on eight hosts. After mirage, five accounts begin within 23 minutes.
+
+CSView
+| summarize FirstSeen  = min(FirstBehavior),
+            LastSeen   = max(FirstBehavior),
+            Detections = count(),
+            Hosts      = make_set(DeviceName),
+            Tactics    = make_set(Tactic)
+          by UserName
+| order by FirstSeen asc

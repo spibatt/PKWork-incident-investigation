@@ -1,0 +1,8 @@
+// E7: How much data left, and how?
+// Finding: one allowed HTTPS (443) connection sending 182,986,352 bytes (~183 MB) to 192.0.2.100.
+// Event time is StartTime (firewall clock), not TimeGenerated.
+
+CommonSecurityLog
+| where SourceIP == "10.0.1.50" and DestinationIP == "192.0.2.100"
+| project StartTime, DestinationPort, ApplicationProtocol, DeviceAction, SentBytes, ReceivedBytes
+| order by SentBytes desc

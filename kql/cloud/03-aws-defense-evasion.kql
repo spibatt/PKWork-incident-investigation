@@ -1,0 +1,10 @@
+// Did the attacker blind AWS logging or open the network?
+// Finding: StopLogging and DeleteTrail succeeded. The security group was opened to 0.0.0.0/0
+// (AuthorizeSecurityGroupIngress).
+
+AWSCloudTrail
+| where EventName in ("StopLogging", "DeleteTrail", "AuthorizeSecurityGroupIngress",
+                      "CreateUser", "AttachUserPolicy", "CreateAccessKey", "RunInstances")
+| project SessionCreationDate, UserIdentityUserName, SourceIpAddress, EventName,
+          ErrorCode, RequestParameters
+| order by SessionCreationDate asc

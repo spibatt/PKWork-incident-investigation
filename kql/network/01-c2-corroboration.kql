@@ -1,0 +1,14 @@
+// E6: Do the endpoint and the network agree on C2?
+// Finding: CrowdStrike C2 detections (report.exe x1, svchost.exe x6) and a Palo Alto
+// spyware alert C2.Beacon.DNS to 192.0.2.100.
+
+// Endpoint side
+CrowdStrikeDetections
+| summarize take_any(*) by DetectionId
+| where UserName =~ "mirage" and Tactic == "Command and Control"
+| summarize Detections = count() by Filename
+
+// Network side (run separately)
+// CommonSecurityLog
+// | where SourceIP == "10.0.1.50" and DeviceAction == "alert"
+// | project StartTime, DestinationIP, DestinationPort, Activity, ThreatDescription, DeviceEventClassID

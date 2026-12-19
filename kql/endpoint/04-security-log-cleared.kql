@@ -1,0 +1,7 @@
+// E5: What does the Windows Security log on win11a still contain?
+// Finding: only EventID 1102 (audit log cleared) by mirage. Every other Security event is gone,
+// so "no process-creation record" for svchost_update.exe is a gap, not proof it never ran.
+
+SecurityEvent
+| where Computer has "win11a"
+| summarize Events = count(), Accounts = make_set(Account) by EventID, Activity

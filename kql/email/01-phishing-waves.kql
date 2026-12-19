@@ -1,0 +1,10 @@
+// E2: Who received the phishing, and was it delivered?
+// Finding: lookalike sender domains, SPF/DKIM/DMARC failures. report.exe was delivered to
+// mirage and held for psharma. A macro-enabled .docm sent to admin@ was quarantined.
+// The email tables have no event-time column, only ingestion time.
+
+search in (SEG_MailGuard_CL, MailGuard365_Threats_CL) "pkwork-hr" or "malicious-infra"
+| order by TimeGenerated asc
+
+// Second sending infrastructure (CEO and jliu lures):
+// search in (SEG_MailGuard_CL, MailGuard365_Threats_CL) "m1crosoft-support" or "sh4repoint-pkwork" or "0ffice365-security"

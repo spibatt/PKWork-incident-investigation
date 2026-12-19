@@ -1,0 +1,12 @@
+// Which hosts does one account's activity touch, and when does it move?
+// Used for jliu: srv-file01 -> it-ws01 -> srv-file01 / srv-dc01 (LSASS dumps, shadow-copy deletion).
+// Change the user name to follow any other account.
+
+CSView
+| where UserName == "jliu"
+| summarize First   = min(FirstBehavior),
+            Last    = max(FirstBehavior),
+            Events  = count(),
+            Tactics = make_set(Tactic)
+          by DeviceName
+| order by First asc

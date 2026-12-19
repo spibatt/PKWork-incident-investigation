@@ -1,0 +1,12 @@
+// E9: What did the attacker do in Okta?
+// Finding: password-only login as mirage, super admin granted, "Backdoor API Token" created,
+// MFA deactivated or reset on psharma, ceo and mirage.
+// Okta events here have no event-time column: order comes from session IDs and dependencies.
+
+OktaV2_CL
+| where SrcIpAddr == "198.51.100.42"
+| mv-expand Target = todynamic(OriginalTarget)
+| extend TargetName = tostring(Target.alternateId),
+         TargetType = tostring(Target.type)
+| project TimeGenerated, ActorUsername, EventOriginalType, TargetName, TargetType,
+          ActorSessionId, HttpUserAgent

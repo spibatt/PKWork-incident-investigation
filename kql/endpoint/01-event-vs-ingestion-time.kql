@@ -1,0 +1,10 @@
+// E1: Which column is the real event time?
+// Finding: TimeGenerated is identical for every row (ingestion / reload time).
+// FirstBehavior and CreatedTimestamp carry event time. FirstBehavior's date is read
+// day-first, so compare it with the ISO timestamp inside Behaviors.
+
+CrowdStrikeDetections
+| summarize take_any(*) by DetectionId
+| extend BehaviorTime = tostring(todynamic(Behaviors)["timestamp"])
+| project TimeGenerated, CreatedTimestamp, FirstBehavior, BehaviorTime, DetectionId
+| order by FirstBehavior asc

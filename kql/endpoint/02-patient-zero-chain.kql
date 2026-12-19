@@ -1,0 +1,8 @@
+// E3: What happened on win11a, in order?
+// Finding: report.exe executed from Downloads, then Run-key persistence, LSASS dumping,
+// C2, Defender tampering, encoded PowerShell, document staging and shadow-copy deletion.
+
+CSView
+| where UserName == "mirage"
+| order by FirstBehavior asc
+| project BehaviorTime, DeviceName, SeverityName, Tactic, Technique, TechniqueId, CommandLine

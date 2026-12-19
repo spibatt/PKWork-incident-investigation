@@ -1,0 +1,24 @@
+// CSView: readable, de-duplicated, chronological view of CrowdStrike detections.
+// Save in Advanced hunting with "Save as function", name: CSView.
+// Used by: every endpoint query in this repository.
+//
+// Why:
+//  - CrowdStrikeDetections holds duplicate rows per DetectionId -> take one per detection.
+//  - Host name and command line sit inside nested JSON (Device, Behaviors) -> extract them.
+//  - The command-line key appears as both "cmdline" and "Cmdline" -> coalesce.
+//  - TimeGenerated is ingestion time (one reload time for every row) -> order by FirstBehavior instead.
+//
+// Caveat: FirstBehavior's date is parsed day-first (02/06 -> 2 June). The ISO timestamp
+// inside Behaviors (BehaviorTime) gives the true event date, 2026-02-06. Times of day agree.
+
+CrowdStrikeDetections
+| summarize take_any(*) by DetectionId
+| extend B = todynamic(Behaviors)
+| extend EventTimeUTC = format_datetime(FirstBehavior, "yyyy-MM-dd HH:mm:ss"),
+         BehaviorTime = tostring(B["timestamp"]),
+         DeviceName   = tostring(todynamic(Device)["hostname"]),
+         CommandLine  = coalesce(tostring(B["cmdline"]), tostring(B["Cmdline"]),
+                                 tostring(column_ifexists("Cmdline", "")))
+| project-reorder EventTimeUTC, BehaviorTime, SeverityName, UserName, DeviceName,
+                  TacticId, Tactic, TechniqueId, Technique, CommandLine, *
+| order by FirstBehavior asc

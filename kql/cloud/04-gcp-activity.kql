@@ -1,0 +1,6 @@
+// E12: Did the same playbook run in GCP?
+// Finding: backdoor service account with Owner role and a key, allow-all ingress firewall rule,
+// crypto-miner GPU VMs, confidential files read, log sinks deleted or disabled.
+
+search in (GCPAuditLogs) "mirage"
+| order by Timestamp asc

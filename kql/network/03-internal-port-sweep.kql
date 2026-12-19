@@ -1,0 +1,11 @@
+// Discovery (T1046): what did win11a probe inside the network?
+// Finding: 10.0.1.200 (unmanaged host) was tried on 25 ports in under two minutes; all denied.
+// Coverage note: firewall data exists for win11a only.
+
+CommonSecurityLog
+| where SourceIP == "10.0.1.50" and DestinationIP == "10.0.1.200"
+| summarize Ports    = dcount(DestinationPort),
+            PortList = make_set(DestinationPort),
+            Actions  = make_set(DeviceAction),
+            First    = min(StartTime),
+            Last     = max(StartTime)

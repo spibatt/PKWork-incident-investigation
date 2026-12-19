@@ -1,0 +1,9 @@
+// E13: Was the rest of the activity detected, or missed?
+// Finding: alerts for jliu's activity existed in SecurityAlert but belonged to a separate
+// incident. This is a correlation gap, not a detection gap.
+// The two IPs are PKWork host addresses, not IOCs.
+
+SecurityAlert
+| where Entities has_any ("162.110.174.216", "167.236.57.104") or Entities has "jliu"
+| project TimeGenerated, AlertName, AlertSeverity, ProviderName, Status, Entities
+| order by TimeGenerated asc

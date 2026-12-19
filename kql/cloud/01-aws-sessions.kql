@@ -1,0 +1,10 @@
+// E10: What happened in AWS, session by session?
+// Finding: one mirage console session (no MFA) holds all 23 actions: a backdoor IAM admin
+// was created, S3 data was read, CloudTrail was stopped and deleted, a security group was
+// opened and GPU instances were launched. backdoor-svc signs in 30 minutes later from two IPs.
+// SessionCreationDate is event time; TimeGenerated is ingestion time.
+
+AWSCloudTrail
+| summarize Actions = make_set(EventName), Count = count(), SourceIPs = make_set(SourceIpAddress)
+          by UserIdentityUserName, SessionCreationDate, SessionMfaAuthenticated
+| order by SessionCreationDate asc

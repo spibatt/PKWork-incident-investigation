@@ -1,0 +1,8 @@
+// E4: How did the attacker persist?
+// Finding: reg add HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v UpdateSvc
+// pointing to ...\AppData\Local\Temp\svchost_update.exe
+// (T1547.001 Run key + T1036.005 masquerading as a system binary name).
+
+CSView
+| where UserName == "mirage" and Tactic == "Persistence"
+| project BehaviorTime, DeviceName, Technique, TechniqueId, CommandLine
